@@ -1,0 +1,69 @@
+<!DOCTYPE>
+<html>
+  <head>
+  <title>Portfolio</title>
+  </head>
+  <style>
+button{color: red;
+width:150px;
+height:50px;
+border-style: double;
+background-color: black;
+display:flex;
+}
+    .box1{
+      display:none; 
+      background-color: grey; 
+      color:black;
+
+    }
+  </style>
+  <body>
+    <h1>What do you want to know?</h1>
+    <button onclick= "display('hello'); outoftokenerror();" style = "border-style:double; width: 150px; height: 50px;"type="button">Skills</button>
+    <button onclick = "display('achievement'); outoftokenerror();"type="button">achievement</button>
+    <button type="button">blogs</button>
+    <button type="button" onclick = "display('aboutme'); outoftokenerror();">About me</button>
+    <div id = "hello" class ="box1" style = "display: none ; background-color: grey; color:black;;">
+      <h1> Skills </h1>
+      <ul>Javascript</ul>
+    </div>
+    <div id = "achievement" class = "box1" style= "display:none; background-color: grey; color:black;">
+      <h1> Bachelors in AI</h1>
+      <h1> Bachelors in BBS </h1>
+
+    </div>
+    <div id ="aboutme" class = "box1" style= "display:none; background-color: grey; color:black;  ">
+      <h1>I am passoinate programmer.I am hard working and always improving myself. I like to program everyday </h1></div>
+      <h1 id = "token"style = "display:none;">You are out  of token Buy premium version for furthur use.</h1>
+<script>
+  
+  function display(hello){
+    let p = document.getElementById(hello);
+    let duplicate = p.cloneNode(true);
+
+      duplicate.style.display = "block"
+      
+      document.body.appendChild(duplicate);
+    
+    }
+  
+    let a = 0;
+  function outoftokenerror(){
+    
+    a++;
+    if (a>9){
+      
+      let tokenization = document.getElementById('token');
+      document.body.appendChild(tokenization);
+      tokenization.style.display = "block";
+
+    }
+    
+    
+  } 
+  
+</script>
+  </body>
+</html>
+
