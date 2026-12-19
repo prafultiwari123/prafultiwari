@@ -12,18 +12,52 @@ background-color: black;
 display:flex;
 }
     .box1{
-      display:none; 
+      display:none;
+      
+      
       background-color: grey; 
       color:black;
+      justify-content:right
+
+
+    }
+    .buttonlocation{
+      display:flex;
+      justify-content: flex-end;
+      align-items:flex-end;
+      flex-direction: column;
+      
+      
+    }
+    .centerdiv{
+      display :flex;
+      justify-content: center;
+      align-item: center;
+      height :10vh;
+
+    }
+    .container{
+      width :100%;
+      min-height: 50vh;
+      height : auto ;
+      padding: 20px;
+      box-sizing:border-box;
 
     }
   </style>
   <body>
-    <h1>What do you want to know?</h1>
-    <button onclick= "display('hello'); outoftokenerror();" style = "border-style:double; width: 150px; height: 50px;"type="button">Skills</button>
+    <div class ="centerdiv"><h1>What do you want to know?</h1></div>
+    <div class = "centerdiv">
+      <p>Hello ask me question</p>
+    </div>
+    <div class ="container">
+
+    </div>
+    <div class ="buttonlocation">    <button onclick= "display('hello'); outoftokenerror();" style = "border-style:double; width: 150px; height: 50px;"type="button">Skills</button>
     <button onclick = "display('achievement'); outoftokenerror();"type="button">achievement</button>
     <button type="button">blogs</button>
     <button type="button" onclick = "display('aboutme'); outoftokenerror();">About me</button>
+    </div>
     <div id = "hello" class ="box1" style = "display: none ; background-color: grey; color:black;;">
       <h1> Skills </h1>
       <ul>Javascript</ul>
@@ -37,25 +71,25 @@ display:flex;
       <h1>I am passoinate programmer.I am hard working and always improving myself. I like to program everyday </h1></div>
       <h1 id = "token"style = "display:none;">You are out  of token Buy premium version for furthur use.</h1>
 <script>
-  
+  let container = document.querySelector(".container")
   function display(hello){
     let p = document.getElementById(hello);
     let duplicate = p.cloneNode(true);
-
+    if (a<=9){
       duplicate.style.display = "block"
       
-      document.body.appendChild(duplicate);
-    
+      container.appendChild(duplicate);
+    }
     }
   
     let a = 0;
   function outoftokenerror(){
     
     a++;
-    if (a>9){
+    if (a>10){
       
       let tokenization = document.getElementById('token');
-      document.body.appendChild(tokenization);
+      container.appendChild(tokenization);
       tokenization.style.display = "block";
 
     }
